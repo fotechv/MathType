@@ -18,7 +18,7 @@ namespace Editor
         static string exePath = Assembly.GetEntryAssembly().Location;
         static string appVersion = Assembly.GetEntryAssembly().GetName().Version.ToString();
         static AppSettingsSection appSection = null;
-        static Configuration config = null;        
+        static Configuration config = null;
 
         static ConfigManager()
         {
@@ -62,7 +62,7 @@ namespace Editor
         {
             try
             {
-                string numString = GetConfigurationValue(key);                
+                string numString = GetConfigurationValue(key);
                 int num = int.Parse(numString);
                 return num;
             }
@@ -72,7 +72,8 @@ namespace Editor
             }
         }
 
-        public static int GetEditorMode(int defaultMode){
+        public static int GetEditorMode(int defaultMode)
+        {
             return GetNumber(KeyName.default_mode, defaultMode);
         }
 
@@ -125,7 +126,7 @@ namespace Editor
                     {
                         appSection.Settings.Add(item.Key.ToString(), item.Value);
                     }
-                }                
+                }
                 config.Save();
                 return true;
             }
@@ -197,7 +198,7 @@ namespace Editor
         {
             try
             {
-                return SetConfigurationValue(key, EncryptText(value,  "abcd_o82349834jefhdfer8&"));//GetConfigurationValue(KeyName.s01)));
+                return SetConfigurationValue(key, EncryptText(value, "abcd_o82349834jefhdfer8&"));//GetConfigurationValue(KeyName.s01)));
             }
             catch { }
             return false;
